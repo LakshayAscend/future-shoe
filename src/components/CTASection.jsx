@@ -15,7 +15,7 @@ export default function CTASection() {
   return (
     <section
       id="cta"
-      className="min-h-screen bg-black flex items-center justify-center py-20 px-6 lg:py-32 lg:px-16 relative z-20"
+      className="min-h-screen bg-transparent flex items-center justify-center py-20 px-6 lg:py-32 lg:px-16 relative z-20"
     >
       {/* Subtle ambient glow */}
       <div className="pointer-events-none absolute left-1/2 top-1/2 h-150 w-150 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(89,216,255,0.03)_0%,transparent_70%)]" />

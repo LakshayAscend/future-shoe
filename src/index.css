@@ -444,8 +444,8 @@ h6 {
 
 .particle {
   position: absolute;
-  width: 2px;
-  height: 2px;
+  width: 4px;
+  height: 4px;
   background: var(--color-accent);
   border-radius: 50%;
   opacity: 0;

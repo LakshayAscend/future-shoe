@@ -24,7 +24,7 @@ export default function SpecificationsSection() {
   return (
     <section
       id="specs"
-      className="min-h-screen bg-black flex items-center justify-center py-20 px-6 lg:py-32 lg:px-16 relative z-20"
+      className="min-h-screen bg-transparent flex items-center justify-center py-20 px-6 lg:py-32 lg:px-16 relative z-20"
     >
       <div className="w-full max-w-200">
         {/* Heading */}

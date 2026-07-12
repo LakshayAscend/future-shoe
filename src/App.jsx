@@ -53,7 +53,7 @@ function App() {
         return (scrollProgress - t.fadeIn[0]) / (t.fadeIn[1] - t.fadeIn[0]);
       }
     }
-    
+
     // Visible
     if (scrollProgress < t.fadeOut[0]) return 1;
     // Fade out
@@ -90,22 +90,15 @@ function App() {
       <Navbar onNavClick={scrollToSection} activeSection={activeSection} />
 
       {/* Floating Particles — subtle background effect */}
-      <div
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden transition-opacity duration-500"
         style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          pointerEvents: 'none',
-          zIndex: 0,
-          overflow: 'hidden',
+          opacity: canvasOpacity === 0 ? 1 : 0,
         }}
       >
         {[...Array(8)].map((_, i) => (
           <div
             key={i}
-            className="particle"
+            className="particle absolute"
             style={{
               left: `${10 + i * 12}%`,
               top: `${20 + (i % 3) * 25}%`,
@@ -123,80 +116,56 @@ function App() {
           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <div
         ref={containerRef}
-        style={{
-          position: 'relative',
-          height: '800vh', // Creates long scroll for smooth animation
-        }}
+        className="relative h-[800vh]"
       >
         {/* Sticky wrapper for canvas and overlays */}
-        <div
-          style={{
-            position: 'sticky',
-            top: 0,
-            left: 0,
-            width: '100%',
-            height: '100vh',
-            overflow: 'hidden',
-          }}
-        >
+        <div className="sticky top-0 left-0 h-screen w-full overflow-hidden">
           {/* Pinned Canvas */}
-          <ShoeCanvas subscribeToFrame={subscribeToFrame} opacity={canvasOpacity} />
+          <ShoeCanvas
+            subscribeToFrame={subscribeToFrame}
+            opacity={canvasOpacity}
+          />
 
           {/* Section Overlays */}
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              pointerEvents: 'none',
-              zIndex: 10,
-            }}
-          >
-            {/* Hero — Frames 0-45 */}
+          <div className="pointer-events-none absolute inset-0 z-10">
+            {/* Hero */}
             <div
+              className="absolute inset-0 transition-opacity duration-150"
               style={{
-                position: 'absolute',
-                inset: 0,
                 opacity: getOverlayOpacity('hero'),
-                transition: 'opacity 0.15s ease',
                 pointerEvents: sectionVisibility.hero ? 'auto' : 'none',
               }}
             >
               <HeroSection isActive={sectionVisibility.hero} />
             </div>
 
-            {/* Air Cushion — Freeze Frame 89 */}
+            {/* Air Cushion */}
             <div
+              className="absolute inset-0 transition-opacity duration-150"
               style={{
-                position: 'absolute',
-                inset: 0,
                 opacity: getOverlayOpacity('airCushion'),
-                transition: 'opacity 0.15s ease',
                 pointerEvents: sectionVisibility.airCushion ? 'auto' : 'none',
               }}
             >
               <AirCushionSection isActive={sectionVisibility.airCushion} />
             </div>
 
-            {/* Rubber Outsole — Freeze Frame 134 */}
+            {/* Rubber Outsole */}
             <div
+              className="absolute inset-0 transition-opacity duration-150"
               style={{
-                position: 'absolute',
-                inset: 0,
                 opacity: getOverlayOpacity('rubberOutsole'),
-                transition: 'opacity 0.15s ease',
                 pointerEvents: sectionVisibility.rubberOutsole ? 'auto' : 'none',
               }}
             >
               <RubberOutsoleSection isActive={sectionVisibility.rubberOutsole} />
             </div>
 
-            {/* Exploded View — Freeze Frame 225 */}
+            {/* Exploded View */}
             <div
+              className="absolute inset-0 transition-opacity duration-150"
               style={{
-                position: 'absolute',
-                inset: 0,
                 opacity: getOverlayOpacity('explodedView'),
-                transition: 'opacity 0.15s ease',
                 pointerEvents: sectionVisibility.explodedView ? 'auto' : 'none',
               }}
             >
@@ -206,43 +175,17 @@ function App() {
         </div>
       </div>
 
-      {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-          NON-CANVAS SECTIONS
-          These scroll normally after the
-          canvas animation is complete.
-          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
+      {/* Normal Sections */}
       <SpecificationsSection />
       <CTASection />
 
       {/* Footer */}
-      <footer
-        style={{
-          padding: '40px 64px',
-          borderTop: '1px solid var(--color-border)',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          background: '#000',
-          position: 'relative',
-          zIndex: 20,
-        }}
-      >
-        <span
-          style={{
-            fontSize: '12px',
-            color: 'var(--color-text-secondary)',
-            opacity: 0.5,
-          }}
-        >
+      <footer className="relative z-20 flex items-center justify-between border-t border-[var(--color-border)] bg-black px-16 py-10">
+        <span className="text-xs text-[var(--color-text-secondary)] opacity-50">
           © 2026 AIRMAX FLUX. Concept Experience.
         </span>
-        <span
-          style={{
-            fontSize: '12px',
-            color: 'var(--color-text-secondary)',
-            opacity: 0.3,
-          }}
-        >
+
+        <span className="text-xs text-[var(--color-text-secondary)] opacity-30">
           Built with React + Canvas
         </span>
       </footer>
