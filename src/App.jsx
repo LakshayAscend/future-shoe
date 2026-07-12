@@ -180,12 +180,12 @@ function App() {
       <CTASection />
 
       {/* Footer */}
-      <footer className="relative z-20 flex items-center justify-between border-t border-[var(--color-border)] bg-black px-16 py-10">
-        <span className="text-xs text-[var(--color-text-secondary)] opacity-50">
+      <footer className="relative z-20 flex items-center justify-between border-t border-border bg-black px-16 py-10">
+        <span className="text-xs text-text-secondary opacity-50">
           © 2026 AIRMAX FLUX. Concept Experience.
         </span>
 
-        <span className="text-xs text-[var(--color-text-secondary)] opacity-30">
+        <span className="text-xs text-text-secondary opacity-30">
           Built with React + Canvas
         </span>
       </footer>
